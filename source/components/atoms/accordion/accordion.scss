@@ -1,0 +1,88 @@
+@use '@/scss/helpers/variables' as *;
+
+.accordion-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: $space-sm;
+	interpolate-size: allow-keywords;
+}
+
+.accordion-item {
+	border: $border-thin;
+	border-radius: $radius-none;
+	background-color: $color-bg-primary;
+	overflow: hidden;
+	transition: border-color $transition-fast;
+
+	&[open] {
+		border-color: $color-border-medium;
+
+		.accordion-header::after {
+			content: '-';
+		}
+	}
+
+	&::details-content {
+		block-size: 0;
+		opacity: 0;
+		overflow: hidden;
+		transition:
+			block-size 0.28s ease,
+			opacity 0.22s ease,
+			content-visibility 0.28s ease allow-discrete;
+	}
+
+	&[open]::details-content {
+		block-size: auto;
+		opacity: 1;
+
+		@starting-style {
+			block-size: 0;
+			opacity: 0;
+		}
+	}
+}
+
+.accordion-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: $space-md;
+	padding: $space-md;
+	font-family: $font-sans;
+	font-size: $font-size-md;
+	font-weight: 600;
+	color: $color-text-primary;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+	transition: background-color $transition-fast, color $transition-fast;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:hover {
+		background-color: $color-bg-subtle;
+	}
+
+	&::after {
+		content: '+';
+		flex-shrink: 0;
+		font-family: $font-mono;
+		font-size: $font-size-lg;
+		font-weight: 400;
+		line-height: 1;
+		color: $color-text-secondary;
+		transition: transform $transition-fast, color $transition-fast;
+	}
+}
+
+.accordion-body {
+	padding: 0 $space-md $space-md;
+	font-family: $font-sans;
+	font-size: $font-size-md;
+	color: $color-text-secondary;
+	border-top: $border-thin;
+	padding-top: $space-md;
+}

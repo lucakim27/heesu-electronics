@@ -1,0 +1,6 @@
+@use '@/scss/helpers/mixins' as *;
+
+.index-code {
+	@include mono-text($font-size-sm, 400);
+	color: $color-text-secondary;
+}

@@ -1,0 +1,7 @@
+@use '@/scss/helpers/mixins' as *;
+
+.section-label {
+    @include mono-text($font-size-xs, 600, true);
+    margin: 0 0 $space-md;
+    color: $color-text-secondary;
+}

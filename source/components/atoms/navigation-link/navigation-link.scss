@@ -1,0 +1,38 @@
+@use "@/scss/helpers/mixins" as *;
+
+.nav-link-item {
+	@include mono-text($font-size-md, 600, true);
+	position: relative;
+	display: none;
+	align-items: center;
+	padding: $space-sm $space-md;
+	color: $color-text-secondary;
+	text-decoration: none;
+	white-space: nowrap;
+	border-radius: $radius-pill;
+	transition:
+		color $transition-fast,
+		background-color $transition-fast;
+
+	&:hover {
+		color: $color-text-primary;
+		background-color: $color-bg-tag;
+	}
+
+	&.router-link-exact-active {
+		color: $color-text-inverse;
+		background-color: $color-text-primary;
+	}
+
+	&--header {
+		display: none;
+
+		@media (min-width: 751px) {
+			display: inline-flex;
+		}
+	}
+
+	&--fullscreen {
+		display: inline-flex;
+	}
+}
