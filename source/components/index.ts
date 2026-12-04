@@ -1,6 +1,10 @@
-const atomModules = import.meta.glob('./atoms/**/*.vue', { eager : true });
-const moleculesModules = import.meta.glob('./molecules/**/*.vue', { eager : true });
-const organismModules = import.meta.glob('./organisms/**/*.vue', { eager : true });
+import type { App, Component } from 'vue';
+
+type ComponentModule = { default: Component };
+
+const atomModules = import.meta.glob<ComponentModule>('./atoms/**/*.vue', { eager : true });
+const moleculesModules = import.meta.glob<ComponentModule>('./molecules/**/*.vue', { eager : true });
+const organismModules = import.meta.glob<ComponentModule>('./organisms/**/*.vue', { eager : true });
 // const templatesModules = import.meta.glob('./templates/**/*.vue', { eager: true });
 
 const modules = {
@@ -9,9 +13,8 @@ const modules = {
 	...organismModules
 };
 
-const install = (app) => {
-	for (const path in modules) {
-		const componentConfig = modules[path];
+const install = (app: App) => {
+	for (const [path, componentConfig] of Object.entries(modules)) {
 		const modulePath = path
 			.replace(/^\.\//, '')
 			.replace(/\.\w+$/, '')
@@ -22,7 +25,7 @@ const install = (app) => {
 		if (!app.component(moduleName)) {
 			app.component(
 				moduleName,
-				componentConfig.default || componentConfig
+				componentConfig.default
 			);
 		}
 	}
