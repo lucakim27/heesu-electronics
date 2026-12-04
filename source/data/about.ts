@@ -3,27 +3,27 @@ import type { Principle, Spec } from '@/types/about';
 export const PRINCIPLES: Principle[] = [
 	{
 		code : '01',
-		title : 'Transparent Engineering',
+		title : 'Clear Product Information',
 		description :
-      'We strip away unnecessary decoration so the materials, circuitry, and structural intent speak for themselves.',
+      'Every product page shows the price, stock, warranty, shipping, and return terms up front, so you know exactly what you are buying.',
 	},
 	{
 		code : '02',
-		title : 'Distraction-Free Software',
+		title : 'Distraction-Free Browsing',
 		description :
-      'Every device ships with a calm, monochrome-first interface designed to return focus and time back to the user.',
+      'A calm, monochrome-first interface with simple search and category filters keeps the focus on the products, not the noise.',
 	},
 	{
 		code : '03',
-		title : 'Built to Endure',
+		title : 'One Store, Many Categories',
 		description :
-      'CNC-milled aluminum, modular components, and long-term firmware support mean fewer replacements and less waste.',
+      'From beauty and groceries to furniture, fashion, and electronics, everything lives in one place and is easy to browse by category.',
 	}
 ];
 
 export const SPECS: Spec[] = [
 	{ label : 'FOUNDED', value : '2026' },
 	{ label : 'DESIGN STUDIO', value : 'KUALA LUMPUR / SEOUL' },
-	{ label : 'PRODUCT LINEUP', value : 'AUDIO · PHONE · TABLET · LAPTOP' },
-	{ label : 'WARRANTY', value : '2-YEAR GLOBAL HARDWARE COVERAGE' }
+	{ label : 'PRODUCT LINEUP', value : 'BEAUTY · HOME · FASHION · GROCERIES · ELECTRONICS' },
+	{ label : 'WARRANTY', value : 'SHOWN ON EACH PRODUCT PAGE' }
 ];
