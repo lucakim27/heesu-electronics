@@ -1,0 +1,28 @@
+@use "@/scss/helpers/mixins" as *;
+
+.review-item {
+	padding: $space-md;
+	border: $border-thin;
+	background-color: $color-bg-subtle;
+
+	&__rating {
+		margin: 0 0 $space-sm;
+		font-size: $font-size-lg;
+		letter-spacing: 0.1em;
+		color: $color-text-primary;
+	}
+
+	&__comment {
+		margin: 0 0 $space-sm;
+		font-size: $font-size-base;
+		line-height: $line-height-normal;
+		color: $color-text-primary;
+	}
+
+	&__meta {
+		@include mono-text($font-size-sm, 400);
+		margin: 0;
+		color: $color-text-secondary;
+		overflow-wrap: anywhere;
+	}
+}

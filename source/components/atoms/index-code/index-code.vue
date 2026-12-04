@@ -1,14 +1,14 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
 	defineProps<{
 		code?: string;
 	}>(),
 	{
-		code : '',
+		code: '',
 	}
 );
 </script>
 
 <template>
-	<span class="index-code">[{{ code }}]</span>
+	<span class="index-code">[{{ props.code }}]</span>
 </template>

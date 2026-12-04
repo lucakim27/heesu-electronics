@@ -1,0 +1,70 @@
+@use "@/scss/helpers/mixins" as *;
+
+.info-card {
+	padding: $space-lg;
+	background-color: $color-bg-primary;
+	border: $border-thin;
+
+	&__list {
+		margin: 0;
+	}
+
+	&__label {
+		color: $color-text-secondary;
+	}
+
+	&__value {
+		@include mono-text($font-size-md, 600);
+		margin: 0;
+		color: $color-text-primary;
+		overflow-wrap: anywhere;
+	}
+
+	// label on the left, value on the right
+	&--split &__row {
+		display: flex;
+		justify-content: space-between;
+		gap: $space-md;
+		padding: $space-sm 0;
+		border-bottom: $border-thin;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	&--split &__label {
+		@include mono-text($font-size-sm, 600, true);
+	}
+
+	&--split &__value {
+		text-align: right;
+	}
+
+	// label above the value
+	&--stacked &__list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&--stacked &__row {
+		display: flex;
+		flex-direction: column;
+		gap: $space-xs;
+		padding: $space-md 0;
+		border-top: $border-thin;
+
+		&:first-child {
+			padding-top: 0;
+			border-top: none;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+		}
+	}
+
+	&--stacked &__label {
+		@include mono-text($font-size-xs, 600, true);
+	}
+}

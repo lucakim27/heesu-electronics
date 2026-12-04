@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { normalizeAccordionItems } from '@/utils/normalization';
-import type { AccordionObjectItem } from '@/types/accordion';
+import type { AccordionItem, AccordionObjectItem } from '@/types/accordion';
 
-const props = defineProps({
-	items : {
-		type : [String, Array],
-		required : true
-	},
-	groupName : {
-		type : String,
-		default : ''
-	}
+const props = withDefaults(defineProps<{
+	items: string | AccordionItem[];
+	groupName?: string;
+}>(), {
+	groupName: ''
 });
 
 const normalizedItems = computed<AccordionObjectItem[]>(() =>

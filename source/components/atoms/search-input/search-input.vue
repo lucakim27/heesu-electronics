@@ -1,5 +1,5 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
 	defineProps<{
 		modelValue?: string;
 		id?: string;
@@ -8,7 +8,7 @@ withDefaults(
 	{
 		modelValue: '',
 		id: '',
-		placeholder: 'Heesu Phone(1)'
+		placeholder: 'Red Lipstick)'
 	}
 );
 
@@ -18,6 +18,6 @@ defineEmits<{
 </script>
 
 <template>
-	<input :id="id" type="text" class="search-input" :value="modelValue" :placeholder="placeholder"
+	<input :id="props.id" type="text" class="search-input" :value="props.modelValue" :placeholder="props.placeholder"
 		@input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)">
 </template>

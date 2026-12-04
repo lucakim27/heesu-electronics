@@ -1,4 +1,4 @@
-@use '@/scss/helpers/mixins' as *;
+@use "@/scss/helpers/mixins" as *;
 .product-index {
   width: 100%;
   max-width: $container-max-width;
@@ -7,7 +7,7 @@
   box-sizing: border-box;
 
   &__header {
-    display: flex;
+    // display: flex;
     flex-direction: column;
     gap: $space-lg;
     margin-bottom: $space-xl;
@@ -31,14 +31,14 @@
     margin: 0;
     font-size: $font-size-xl;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: $letter-spacing-tight;
     color: $color-text-primary;
   }
 
   &__filter-btn {
     @include mono-text($font-size-xs, 600, true);
     padding: $space-sm $space-md;
-	margin: $space-xs;
+    margin: $space-xs;
     color: $color-text-secondary;
     background-color: $color-bg-primary;
     border: $border-thin;
@@ -66,25 +66,4 @@
     margin: 0;
     padding: 0;
   }
-
-  &__status {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 240px;
-	margin: 2rem 0;
-	padding: 2rem;
-	text-align: center;
-	font-size: 0.95rem;
-	color: #6b7280;
-	background-color: #f9fafb;
-	border: 1px dashed #e5e7eb;
-	border-radius: 12px;
-}
-
-&__status--error {
-	color: #b91c1c;
-	background-color: #fef2f2;
-	border-color: #fecaca;
-}
 }

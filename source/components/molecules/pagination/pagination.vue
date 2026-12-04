@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+
+const props = defineProps<{
+	page: number;
+	totalPages: number;
+}>();
+
+const emit = defineEmits<{
+	change: [page: number];
+}>();
+
+const pages = computed(() =>
+	Array.from({ length: props.totalPages }, (_, index) => index + 1)
+);
+
+function goTo(target: number) {
+	if (target < 1 || target > props.totalPages || target === props.page) return;
+	emit('change', target);
+}
+</script>
+
+<template>
+	<nav class="pagination" aria-label="Pagination">
+		<button type="button" class="pagination__btn" :disabled="props.page <= 1" @click="goTo(props.page - 1)">
+			Prev
+		</button>
+
+		<button v-for="page in pages" :key="page" type="button" class="pagination__btn"
+			:class="{ 'is-active': page === props.page }" :aria-current="page === props.page ? 'page' : undefined"
+			@click="goTo(page)">
+			{{ page }}
+		</button>
+
+		<button type="button" class="pagination__btn" :disabled="props.page >= props.totalPages"
+			@click="goTo(props.page + 1)">
+			Next
+		</button>
+	</nav>
+</template>

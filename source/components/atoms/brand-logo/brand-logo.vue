@@ -1,30 +1,18 @@
 <script setup lang="ts">
-interface Props {
+const props = withDefaults(defineProps<{
   to?: string
   compact?: boolean
-}
-
-withDefaults(defineProps<Props>(),{
-	to : '/',
-	compact : false
+}>(), {
+  to: '/',
+  compact: false
 });
 </script>
 
 <template>
-    <RouterLink
-    :to="to"
-    class="brand-logo"
-    :class="{ 'brand-logo--compact': compact }"
-    aria-label="Heesu Electronics Home"
-  >
-    <span class="brand-logo__mark" aria-hidden="true">HE</span>
-
-    <span v-if="!compact" class="brand-logo__wordmark">
-      <span class="brand-logo__title">Heesu Electronics</span>
+  <RouterLink :to="props.to" class="brand-logo" :class="{ 'brand-logo--compact': props.compact }"
+    aria-label="Heesu Electronics Home">
+    <span v-if="!props.compact" class="brand-logo__wordmark">
+      <span class="brand-logo__title">Heesu Store</span>
     </span>
   </RouterLink>
 </template>
-
-<style lang="scss">
-@import '@/scss/components/_brand-logo.scss';
-</style>

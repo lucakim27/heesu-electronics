@@ -2,16 +2,14 @@
 import { RouterLink } from 'vue-router';
 import type { LinkVariant } from '@/types/link';
 
-interface Props {
+const props = withDefaults(defineProps<{
   to: string;
   label: string;
   variant?: LinkVariant;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-	to : '/',
-	label : '',
-	variant : 'header'
+}>(), {
+  to: '/',
+  label: '',
+  variant: 'header'
 });
 </script>
 

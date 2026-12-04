@@ -1,0 +1,28 @@
+@use "@/scss/helpers/mixins" as *;
+
+.product-header {
+	padding-bottom: $space-lg;
+	margin-bottom: $space-xl;
+	border-bottom: $border-active;
+
+	&__meta {
+		display: flex;
+		align-items: center;
+		gap: $space-md;
+		margin-bottom: $space-md;
+	}
+
+	&__title {
+		margin: 0 0 $space-sm;
+		font-size: $font-size-xl;
+		font-weight: 700;
+		letter-spacing: $letter-spacing-tight;
+		color: $color-text-primary;
+	}
+
+	&__tagline {
+		margin: 0;
+		font-size: $font-size-lg;
+		color: $color-text-secondary;
+	}
+}

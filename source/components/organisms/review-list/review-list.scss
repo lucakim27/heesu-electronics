@@ -1,0 +1,21 @@
+@use "@/scss/helpers/mixins" as *;
+
+.review-list {
+	margin-top: $space-xl;
+	padding: $space-lg;
+	border: $border-thin;
+	background-color: $color-bg-primary;
+
+	&__items {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $space-md;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@include tablet {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}

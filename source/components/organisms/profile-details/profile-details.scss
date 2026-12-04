@@ -1,0 +1,121 @@
+@use "@/scss/helpers/mixins" as *;
+
+.profile-details {
+  width: 100%;
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $space-2xl $space-lg;
+  box-sizing: border-box;
+
+  &__notice {
+    margin-top: $space-xl;
+    padding: $space-lg;
+    background-color: $color-bg-primary;
+    border: $border-thin;
+  }
+
+  &__notice-text {
+    margin: 0 0 $space-md;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__cta {
+    @include mono-text($font-size-sm, 600, true);
+    display: inline-block;
+    padding: $space-md $space-lg;
+    color: $color-text-inverse;
+    background-color: $color-text-primary;
+    border: $border-active;
+    text-decoration: none;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: $opacity-hover;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $space-lg;
+    padding-bottom: $space-lg;
+    margin-bottom: $space-xl;
+    border-bottom: $border-active;
+  }
+
+  &__image {
+    width: $avatar-lg;
+    height: $avatar-lg;
+    object-fit: cover;
+    background-color: $color-bg-tag;
+    border: $border-thin;
+    border-radius: $radius-circle;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    line-height: $line-height-tight;
+    letter-spacing: $letter-spacing-tight;
+    color: $color-text-primary;
+  }
+
+  &__role {
+    @include mono-text($font-size-sm, 600, true);
+    margin: $space-xs 0 0;
+    color: $color-text-secondary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__card {
+    padding: $space-lg;
+    background-color: $color-bg-primary;
+    border: $border-thin;
+  }
+
+  &__list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    padding: $space-md 0;
+    border-top: $border-thin;
+
+    &:first-child {
+      border-top: none;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__dt {
+    @include mono-text($font-size-xs, 600, true);
+    color: $color-text-secondary;
+  }
+
+  &__dd {
+    @include mono-text($font-size-md, 600);
+    margin: 0;
+    color: $color-text-primary;
+    overflow-wrap: anywhere;
+  }
+}

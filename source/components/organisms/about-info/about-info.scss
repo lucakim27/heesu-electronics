@@ -1,4 +1,4 @@
-@use '@/scss/helpers/mixins' as *;
+@use "@/scss/helpers/mixins" as *;
 .about-info {
   width: 100%;
   max-width: $container-max-width;
@@ -23,8 +23,8 @@
     max-width: 22ch;
     font-size: $font-size-xl;
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: $line-height-tight;
+    letter-spacing: $letter-spacing-tight;
     color: $color-text-primary;
   }
 
@@ -72,7 +72,7 @@
     transition: opacity $transition-fast;
 
     &:hover {
-      opacity: 0.85;
+      opacity: $opacity-hover;
     }
   }
 
@@ -124,7 +124,9 @@
     padding: $space-lg;
     background-color: $color-bg-primary;
     border: $border-thin;
-    transition: border-color $transition-fast, background-color $transition-fast;
+    transition:
+      border-color $transition-fast,
+      background-color $transition-fast;
 
     &:hover {
       border-color: $color-border-strong;
@@ -141,14 +143,14 @@
     margin: 0 0 $space-sm;
     font-size: $font-size-lg;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: $letter-spacing-tight;
     color: $color-text-primary;
   }
 
   &__card-desc {
     margin: 0;
     font-size: $font-size-md;
-    line-height: 1.6;
+    line-height: $line-height-relaxed;
     color: $color-text-secondary;
   }
 }

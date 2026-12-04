@@ -1,0 +1,10 @@
+@use '@/scss/helpers/mixins' as *;
+
+.category-tag {
+    @include mono-text($font-size-xs, 600, true);
+    padding: 0.2rem $space-sm;
+    color: $color-text-primary;
+    background-color: $color-bg-tag;
+    border: $border-medium;
+    border-radius: $radius-pill;
+}

@@ -1,25 +1,35 @@
 // atoms
-// @import './atoms/brand-logo/brand-logo.scss';
-// @import './atoms/category-tag/category-tag.scss';
-@import './atoms/search-input/search-input.scss';
-@import './atoms/input-label/input-label.scss';
-@import './atoms/accordion/accordion.scss';
-@import './atoms/status-panel/status-panel.scss';
-@import './atoms/back-link/back-link.scss';
-@import './atoms/navigation-link/navigation-link.scss';
-@import './atoms/index-code/index-code.scss';
-@import './atoms/section-label/section-label.scss';
+@import "@/components/atoms/brand-logo/brand-logo.scss";
+@import "@/components/atoms/category-tag/category-tag.scss";
+@import "@/components/atoms/search-input/search-input.scss";
+@import "@/components/atoms/input-label/input-label.scss";
+@import "@/components/atoms/back-link/back-link.scss";
+@import "@/components/atoms/navigation-link/navigation-link.scss";
+@import "@/components/atoms/index-code/index-code.scss";
+@import "@/components/atoms/section-label/section-label.scss";
 
 // molecules
-@import './molecules/product-card/product-card.scss';
-@import './molecules/search-field/search-field.scss';
-@import './molecules/fullscreen-menu/fullscreen-menu.scss';
+@import "@/components/molecules/status-panel/status-panel.scss";
+@import "@/components/molecules/accordion/accordion.scss";
+@import "@/components/molecules/product-card/product-card.scss";
+@import "@/components/molecules/search-field/search-field.scss";
+@import "@/components/molecules/pagination/pagination.scss";
+@import "@/components/molecules/info-card/info-card.scss";
+@import "@/components/molecules/image-gallery/image-gallery.scss";
+@import "@/components/molecules/price-display/price-display.scss";
+@import "@/components/molecules/review-item/review-item.scss";
+@import "@/components/molecules/product-header/product-header.scss";
 
 // organisms
-@import './organisms/hamburger-menu/hamburger-menu.scss';
-@import './organisms/store-header/store-header.scss';
-@import './organisms/product-index/product-index.scss';
-@import './organisms/device-detail/device-detail.scss';
-@import './organisms/about-info/about-info.scss';
+@import "@/components/organisms/fullscreen-menu/fullscreen-menu.scss";
+@import "@/components/organisms/user-menu/user-menu.scss";
+@import "@/components/organisms/hamburger-menu/hamburger-menu.scss";
+@import "@/components/organisms/store-header/store-header.scss";
+@import "@/components/organisms/product-index/product-index.scss";
+@import "@/components/organisms/device-detail/device-detail.scss";
+@import "@/components/organisms/about-info/about-info.scss";
+@import "@/components/organisms/sign-in-form/sign-in-form.scss";
+@import "@/components/organisms/profile-details/profile-details.scss";
+@import "@/components/organisms/review-list/review-list.scss";
 
 // templates

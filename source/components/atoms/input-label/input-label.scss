@@ -1,10 +1,8 @@
+@use "@/scss/helpers/mixins" as *;
+
 .input-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 1.2rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #737373;
+	@include mono-text($font-size-sm, 600, true);
+	color: $color-text-secondary;
 	margin-left: auto;
 	align-content: center;
 }

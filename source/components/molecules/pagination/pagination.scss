@@ -1,0 +1,39 @@
+@use "@/scss/helpers/mixins" as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-xs;
+  margin-top: $space-xl;
+
+  &__btn {
+    @include mono-text($font-size-xs, 600, true);
+    min-width: 4rem;
+    padding: $space-sm $space-md;
+    color: $color-text-secondary;
+    background-color: $color-bg-primary;
+    border: $border-thin;
+    border-radius: $radius-pill;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    @media (hover: hover) {
+      &:hover:not(:disabled):not(.is-active) {
+        color: $color-text-primary;
+        border-color: $color-border-strong;
+      }
+    }
+
+    &.is-active {
+      color: $color-text-inverse;
+      background-color: $color-text-primary;
+      border-color: $color-border-strong;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}

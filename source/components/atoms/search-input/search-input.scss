@@ -1,16 +1,15 @@
-@use '@/scss/helpers/mixins' as *;
-
+@use "@/scss/helpers/mixins" as *;
 
 .search-input {
-	border-radius: 999px;
-	padding: 0.8rem 1.6rem;
-	border: 1px solid #e5e5e5;
-	font-size: 1.1rem;
-	width: $space-4xl;
+  border-radius: $radius-pill;
+  padding: $space-sm $space-md;
+  border: $border-thin;
+  font-size: $font-size-xs;
+  width: 12rem;
 }
 
 .search-input::placeholder {
-  color: #888888;
+  color: $color-text-placeholder;
   font-style: italic;
   opacity: 1;
 }

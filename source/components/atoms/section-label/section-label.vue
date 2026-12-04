@@ -1,14 +1,14 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
 	defineProps<{
 		label?: string;
 	}>(),
 	{
-		label : '',
+		label: '',
 	}
 );
 </script>
 
 <template>
-	<p class="section-label">{{ label }}</p>
+	<p class="section-label">{{ props.label }}</p>
 </template>
