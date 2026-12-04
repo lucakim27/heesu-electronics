@@ -2,10 +2,10 @@
 import { onMounted } from 'vue';
 
 declare global {
-  interface Window {
-    Tawk_API?: Record<string, unknown>
-    Tawk_LoadStart?: Date
-  }
+	interface Window {
+		Tawk_API?: Record<string, unknown>
+		Tawk_LoadStart?: Date
+	}
 }
 
 onMounted(() => {
@@ -26,12 +26,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="app-shell">
-    <he-store-header />
-    <RouterView />
-  </div>
+	<div class="app-shell">
+		<he-store-header />
+		<RouterView />
+	</div>
 </template>
 
 <style lang="scss">
+@import '@/scss/index.scss';
 @import '@/components/components.scss';
 </style>
