@@ -2,16 +2,30 @@
 $color-bg-primary: #ffffff;
 $color-bg-subtle: #fafafa;
 $color-bg-tag: #f4f4f4;
+$color-bg-inverse: #111111; // dark surfaces, e.g. the fullscreen menu
 
 $color-text-primary: #111111;
 $color-text-secondary: #737373;
 $color-text-inverse: #ffffff;
+$color-text-placeholder: #888888;
 
 $color-border-subtle: #e5e5e5;
 $color-border-medium: #d4d4d4;
 $color-border-strong: #111111;
+$color-border-header: #ece7df; // warm line under the header
+$color-border-on-dark: rgba(255, 255, 255, 0.2);
+$color-border-on-dark-strong: rgba(255, 255, 255, 0.4);
 
 $color-accent-red: #d71921;
+$color-icon: #333333;
+
+// Status panels (loading, empty and error messages)
+$color-status-text: #6b7280;
+$color-status-bg: #f9fafb;
+$color-status-border: #e5e7eb;
+$color-error-text: #b91c1c;
+$color-error-bg: #fef2f2;
+$color-error-border: #fecaca;
 
 // Typography
 $font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
@@ -22,6 +36,16 @@ $font-size-sm: 1.2rem;   // Eyebrows, badges
 $font-size-md: 1.4rem;   // Nav links, specs, prices
 $font-size-lg: 1.8rem;   // Card titles
 $font-size-xl: 3.2rem;   // Page headings
+$font-size-base: 1.6rem;
+$font-size-menu: 2rem;
+$font-size-price: 2.4rem;
+
+$letter-spacing-tight: -0.02em;
+$letter-spacing-label: 0.08em; // uppercase mono labels (used by the mono-text mixin)
+
+$line-height-tight: 1.15; // big headings
+$line-height-normal: 1.5; // short paragraphs
+$line-height-relaxed: 1.6; // long reading text
 
 // Spacing Scale
 $space-xs: 0.4rem;
@@ -33,16 +57,35 @@ $space-2xl: 4.8rem;
 $space-3xl: 6.4rem;
 $space-4xl: 8rem;
 
+$avatar-sm: 36px;
+$avatar-md: 56px;
+$avatar-lg: 72px;
+
 // Borders & Radius
 $border-thin: 1px solid $color-border-subtle;
 $border-active: 1px solid $color-border-strong;
+$border-medium: 1px solid $color-border-medium;
+$border-header: 1px solid $color-border-header;
 $radius-none: 0px;
+$radius-md: 12px;
 $radius-pill: 999px;
+$radius-circle: 50%;
+
+$shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.08);
 
 // Layout & Breakpoints
 $container-max-width: 120rem;
+$container-narrow: 70rem; // sign-in card
+$dropdown-min-width: 220px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
+$z-header: 100;
+$z-dropdown: 110;
+$z-overlay: 9999;
+
 // Transitions
 $transition-fast: 0.15s ease;
+$transition-medium: 0.3s ease;
+
+$opacity-hover: 0.85;

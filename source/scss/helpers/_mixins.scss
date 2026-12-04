@@ -7,6 +7,12 @@
   }
 }
 
+@mixin mobile {
+  @media (max-width: #{$breakpoint-tablet - 0.02px}) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (min-width: $breakpoint-desktop) {
     @content;
@@ -20,6 +26,6 @@
 
   @if $uppercase {
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: $letter-spacing-label;
   }
 }
