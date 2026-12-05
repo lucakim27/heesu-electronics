@@ -8,16 +8,25 @@ const props = withDefaults(
 	{
 		modelValue: '',
 		id: '',
-		placeholder: 'Red Lipstick)'
+		placeholder: 'Red Lipstick'
 	}
 );
 
-defineEmits<{
-	'update:modelValue': [value: string];
+const emit = defineEmits<{
+	(event: 'update:modelValue', value: string): void;
 }>();
+
+function onInput(event: Event) {
+	emit('update:modelValue', (event.target as HTMLInputElement).value);
+};
 </script>
 
 <template>
-	<input :id="props.id" type="text" class="search-input" :value="props.modelValue" :placeholder="props.placeholder"
-		@input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)">
+	<input 
+		:id="props.id" 
+		type="text" 
+		class="search-input" 
+		:value="props.modelValue" 
+		:placeholder="props.placeholder"
+		@input="onInput">
 </template>

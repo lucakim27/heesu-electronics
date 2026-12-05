@@ -14,15 +14,26 @@ const props = withDefaults(
 	}
 );
 
-defineEmits<{
-	'update:modelValue': [value: string];
+const emit = defineEmits<{
+	(event: 'update:modelValue', value: string): void;
 }>();
+
+function onChildUpdate(value: string) {
+	emit('update:modelValue', value);
+}
 </script>
 
 <template>
 	<div class="search-field">
-		<he-input-label :for-id="props.inputId" :label="props.label" />
-		<he-search-input :id="props.inputId" :model-value="props.modelValue" :placeholder="props.placeholder"
-			@update:model-value="$emit('update:modelValue', $event)" />
+		<he-input-label 
+			:for-id="props.inputId" 
+			:label="props.label" 
+		/>
+		<he-search-input 
+			:id="props.inputId" 
+			:model-value="props.modelValue" 
+			:placeholder="props.placeholder"
+			@update:model-value="onChildUpdate" 
+		/>
 	</div>
 </template>

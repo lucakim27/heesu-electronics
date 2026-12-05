@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-	change: [page: number];
+	(event: 'change', page: number): void;
 }>();
 
 const pages = computed(() =>

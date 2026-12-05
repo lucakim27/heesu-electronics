@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<{
 });
 
 const emit = defineEmits<{
-	select: [];
+	(event: 'select'): void;
 }>();
 
 const store = useStore();
@@ -53,7 +53,6 @@ onBeforeUnmount(() => {
 	document.removeEventListener('keydown', onKeydown);
 });
 
-// lets the fullscreen menu close itself after a choice
 const handleSelect = () => {
 	close();
 	emit('select');

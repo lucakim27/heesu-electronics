@@ -89,36 +89,67 @@ onUnmounted(() => {
 			</div>
 
 			<div class="product-index__search-filter">
-				<he-search-field v-model="searchInput" placeholder="Search products" label="Search:"
-					inputId="product-search" />
+				<he-search-field 
+					v-model="searchInput" 
+					placeholder="Search products" 
+					label="Search:"
+					inputId="product-search" 
+				/>
 
 				<div class="product-index__filter-btn-container" role="group" aria-label="Filter by category">
-					<button type="button" class="product-index__filter-btn"
-						:class="{ 'is-active': !selectedCategory && !activeQuery }" @click="setCategory('')">
+					<button 
+						type="button" 
+						class="product-index__filter-btn"
+						:class="{ 'is-active': !selectedCategory && !activeQuery }" 
+						@click="setCategory('')"
+					>
 						All
 					</button>
-					<button v-for="cat in categories" :key="cat.slug" type="button" class="product-index__filter-btn"
+					<button 
+						v-for="cat in categories" 
+						:key="cat.slug" 
+						type="button" 
+						class="product-index__filter-btn"
 						:class="{ 'is-active': selectedCategory === cat.slug && !activeQuery }"
-						@click="setCategory(cat.slug)">
+						@click="setCategory(cat.slug)"
+					>
 						{{ cat.name }}
 					</button>
 				</div>
 			</div>
 		</header>
 
-		<he-status-panel :loading="isLoading" :error="errorMessage" loading-text="Loading products..."
-			:empty="!products.length" empty-text="No matching devices found."></he-status-panel>
+		<he-status-panel 
+			:loading="isLoading" 
+			:error="errorMessage" 
+			loading-text="Loading products..."
+			:empty="!products.length" 
+			empty-text="No matching devices found."
+		></he-status-panel>
 
-		<button v-if="errorMessage && !isLoading" type="button" class="product-index__filter-btn" @click="loadProducts">
+		<button 
+			v-if="errorMessage && !isLoading" 
+			type="button" 
+			class="product-index__filter-btn" 
+			@click="loadProducts"
+		>
 			Retry
 		</button>
 
 		<ul v-if="!isLoading && !errorMessage" class="product-index__grid">
-			<he-product-card v-for="product in products" :key="product.id" :product="product"
-				:show-description="Boolean(activeQuery)" />
+			<he-product-card 
+				v-for="product in products" 
+				:key="product.id" 
+				:product="product"
+				:show-description="Boolean(activeQuery)" 
+			/>
 		</ul>
 
-		<he-pagination v-if="totalPages > 1 && !errorMessage" :page="currentPage" :total-pages="totalPages"
-			@change="changePage" />
+		<he-pagination 
+			v-if="totalPages > 1 && !errorMessage" 
+			:page="currentPage" 
+			:total-pages="totalPages"
+			@change="changePage" 
+		/>
 	</section>
 </template>
