@@ -1,7 +1,12 @@
 {
   "extends": "@vue/tsconfig/tsconfig.dom.json",
-  "include": ["env.d.ts", "source/**/*", "source/**/*.vue"],
-  "exclude": ["source/**/__tests__/*"],
+  "include": [
+    "env.d.ts",
+    "source/**/*",
+    "source/**/*.vue",
+    "source/**/__tests__/*"
+  ],
+  "exclude": [],
   "compilerOptions": {
     // Extra safety for array and object lookups, but may have false positives.
     "noUncheckedIndexedAccess": true,

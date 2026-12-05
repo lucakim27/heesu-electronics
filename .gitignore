@@ -27,3 +27,6 @@ coverage/
 # Exception: ignore all .txt files, EXCEPT readme.txt
 *.txt
 !readme.txt
+
+# Vitest reports and artifacts
+.vitest/
