@@ -62,3 +62,8 @@ export function getDiscountedPrice(
   if (!discountPercentage || discountPercentage <= 0) return undefined;
   return (price * (1 - discountPercentage / 100)).toFixed(2);
 }
+
+export function queryParamToPage(value: unknown): number {
+  const page = Number.parseInt(queryParamToString(value), 10);
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
